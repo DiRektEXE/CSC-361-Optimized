@@ -12,9 +12,28 @@ Car::Car() : pNext(nullptr), pName(nullptr)
 // Copy Constructor
 Car::Car(const Car& tmp) 
 {
-	this->pNext = tmp.pNext;
-	this->pName = tmp.pName;
+	pNext = tmp.pNext;
+	pName = tmp.pName;
+}
 
+// Specialized Constructor
+Car::Car(const char* NewName) 
+{
+}
+
+Car& Car::operator=(const Car& rhs)
+{
+	// Self-Assignment Check
+	if (this == &rhs) return *this;
+
+	this->pNext = rhs.pNext;
+	this->pName = rhs.pName;
+
+	return *this;
+}
+
+Car::~Car()
+{
 }
 
 // --- End of File ---

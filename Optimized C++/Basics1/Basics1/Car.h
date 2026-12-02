@@ -9,8 +9,11 @@ class Car
 {
 public:
 
-	Car();				// Default Constructor
-	Car(const Car&);	// Copy Constructor
+	Car();						// Default Constructor
+	Car(const Car&);			// Copy Constructor
+	Car(const char* NewName);	// Specialized Constructor
+	Car &operator=(const Car&);	// Assignment Operator
+	~Car();						// Destructor
 
 	// Do not add data
 	Car *pNext;
