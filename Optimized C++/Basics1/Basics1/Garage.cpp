@@ -28,3 +28,10 @@ Garage& Garage::operator=(const Garage& rhs)
 	this->poHead = rhs.poHead;
 	return *this;
 }
+
+Garage::~Garage() 
+{
+
+
+
+}
