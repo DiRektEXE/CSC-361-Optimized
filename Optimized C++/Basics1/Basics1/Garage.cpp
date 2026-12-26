@@ -4,8 +4,27 @@
 
 #include "Garage.h"
 
-// --- End of File ---
-
+// Default Constructor + Initializer
 Garage::Garage() : poHead(nullptr)
 {
+}
+
+// Specialized Constructor
+Garage::Garage(Car* poHead)
+{
+}
+
+// Copy Constructor
+Garage::Garage(const Garage& rhs) : poHead(rhs.poHead)
+{
+	// this->poHead = rhs.poHead;
+}
+
+// Assignment Overload
+Garage& Garage::operator=(const Garage& rhs) 
+{
+	if (this == &rhs) return *this;
+
+	this->poHead = rhs.poHead;
+	return *this;
 }
