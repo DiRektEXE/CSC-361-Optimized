@@ -17,8 +17,10 @@ Car::Car(const Car& tmp)
 }
 
 // Specialized Constructor
-Car::Car(const char* NewName) 
+Car::Car(const char* NewName)
 {
+	this->pName = NewName;
+	this->pNext = nullptr;
 }
 
 Car& Car::operator=(const Car& rhs)
