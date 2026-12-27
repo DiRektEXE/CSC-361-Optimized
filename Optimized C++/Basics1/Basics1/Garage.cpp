@@ -32,6 +32,19 @@ Garage& Garage::operator=(const Garage& rhs)
 Garage::~Garage() 
 {
 
+}
+
+void Garage::AddToFront(Car* NewCar)
+{
+	// New node's next points to the head
+	NewCar->pNext = this->poHead;
+	// The new car is now the head of the list
+	this->poHead = NewCar;
+}
+
+void Garage::Remove(Car* Target)
+{
+
 
 
 }

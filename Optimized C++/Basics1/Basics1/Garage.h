@@ -17,6 +17,10 @@ public:
 	Garage &operator=(const Garage&);	// Assignment Operator
 	~Garage();	// Destructor
 
+	// Linked List Methods
+	void AddToFront(Car* NewCar);
+	void Remove(Car* Target);
+
 	// do not add data
 	Car *poHead;
 };

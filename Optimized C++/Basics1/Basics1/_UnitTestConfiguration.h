@@ -6,7 +6,7 @@
 #define UNIT_TEST_CONFIGURATION_H
 
 #define Default_shakeout        true
-#define AddToFront_shakeout     false
+#define AddToFront_shakeout     true
 #define Remove_shakeout         false
 #define AddToEnd_shakeout       false
 #define Print_shakeout	        false
