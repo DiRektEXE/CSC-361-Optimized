@@ -5,13 +5,11 @@
 #include "Garage.h"
 
 // Default Constructor + Initializer
-Garage::Garage() : poHead(nullptr)
-{
+Garage::Garage() : poHead(nullptr) {
 }
 
 // Specialized Constructor
-Garage::Garage(Car* poHead)
-{
+Garage::Garage(Car* poHead) {
 }
 
 // Copy Constructor
@@ -39,21 +37,30 @@ void Garage::AddToFront(Car* NewCar) {
 }
 
 void Garage::Remove(Car* Target) {
-	
+
+	if (!Target || !poHead) return;
+
 	// Start at the head
 	Car* pTmp = this->poHead;
 
 	// Head is the target
-	if (pTmp == Target) {
-		
-		pTmp = pTmp->pNext;			// The next node is the head now
-		Target->pNext = nullptr;	// Detach from list
+	if (Target == this->poHead) {
+		// Target->pNext = this->poHead;	// Error: First node will point to itself 
+		this->poHead = this->poHead->pNext;	// The next node is the new head
+		Target->pNext = nullptr;			// Detach from list
 		return;
 	}
-	
 
-	
-	
+	// Walk the list in O(n) time towards the node before the target
+	while (pTmp->pNext || pTmp->pNext != Target) {
+		pTmp = pTmp->pNext;
+	}
 
+	// End of list
+	if (!pTmp->pNext) return;	
+
+	// Remove the target node
+	Car* current = pTmp->pNext;
+	current->pNext = pTmp->pNext;
 
 }
