@@ -7,7 +7,7 @@
 
 #define Default_shakeout        true
 #define AddToFront_shakeout     true
-#define Remove_shakeout         false
+#define Remove_shakeout         true
 #define AddToEnd_shakeout       false
 #define Print_shakeout	        false
 

@@ -57,6 +57,10 @@ void Garage::Remove(Car* Target) {
 	}
 
 	// End of list
-	if (!pTmp->pNext) return;	
-
+	if (!pTmp->pNext) return;
+	
+	// Remove the target node and reconnect the rest
+	pTmp->pNext = Target->pNext;
+	Target->pNext = nullptr;
+	
 }
