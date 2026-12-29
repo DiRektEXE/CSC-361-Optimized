@@ -52,15 +52,11 @@ void Garage::Remove(Car* Target) {
 	}
 
 	// Walk the list in O(n) time towards the node before the target
-	while (pTmp->pNext || pTmp->pNext != Target) {
+	while (pTmp->pNext && pTmp->pNext != Target) {
 		pTmp = pTmp->pNext;
 	}
 
 	// End of list
 	if (!pTmp->pNext) return;	
-
-	// Remove the target node
-	Car* current = pTmp->pNext;
-	current->pNext = pTmp->pNext;
 
 }
